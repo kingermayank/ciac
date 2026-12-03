@@ -22,46 +22,46 @@ const WALL = [
 ];
 
 const FLICKS: Flick[] = [
-  { beats: 2, name: "Business cards", bg: C.paper, dir: "row", gap: 44, items: [
+  { beats: 2, name: "In the room · business cards", bg: C.paper, dir: "row", gap: 44, items: [
     { src: J("business-card-front"), w: 790, h: 451, dy: -46 },
     { src: J("business-card-back"), w: 790, h: 451, dy: 46 },
   ] },
-  { beats: 2, name: "Email signature · LinkedIn banner", bg: C.paper, dir: "column", gap: 44, items: [
+  { beats: 2, name: "In the inbox · signature and newsletter", bg: C.paper, dir: "column", gap: 44, items: [
     { src: J("email-signature"), w: 1180, h: 334 },
-    { src: P("linkedin-banner-jon-lamb-a-dark"), w: 1180, h: 295 },
+    { src: P("newsletter-email-header"), w: 1180, h: 295 },
   ] },
-  { beats: 1, name: "Deck · title slide", bg: C.ink, dir: "row", gap: 0, items: [{ src: P("deck-title-slide-16x9"), w: 1480, h: 832 }] },
-  { beats: 1, name: "Speaker & advisory kit", bg: C.paper, dir: "row", gap: 0, items: [{ src: J("speaker-kit-cover"), w: 1480, h: 832 }] },
-  { beats: 1, name: "LinkedIn posts", bg: C.ink, dir: "row", gap: 40, items: [
+  { beats: 1, name: "In the boardroom · deck", bg: C.ink, dir: "row", gap: 0, items: [{ src: P("deck-title-slide-16x9"), w: 1480, h: 832 }] },
+  { beats: 1, name: "On stage · speaker and advisory kit", bg: C.paper, dir: "row", gap: 0, items: [{ src: J("speaker-kit-cover"), w: 1480, h: 832 }] },
+  { beats: 1, name: "In the feed · the numbers", bg: C.ink, dir: "row", gap: 40, items: [
     { src: P("post-01-stat-dark"), w: 560, h: 700 },
     { src: P("post-02-stat-chart-light"), w: 560, h: 700 },
     { src: P("post-09-contrarian-dark"), w: 560, h: 700 },
   ] },
-  { beats: 1, name: "Carousel", bg: C.paper, dir: "row", gap: 24, items: [
+  { beats: 1, name: "In the feed · carousels", bg: C.paper, dir: "row", gap: 24, items: [
     { src: P("post-05-carousel-cover-dark"), w: 410, h: 512 },
     { src: P("post-06-carousel-slide-2-light"), w: 410, h: 512 },
     { src: P("post-07-carousel-slide-3-light"), w: 410, h: 512 },
     { src: P("post-08-carousel-end-cta-signal"), w: 410, h: 512 },
   ] },
-  { beats: 1, name: "Jon Lamb · posts", bg: C.ink, dir: "row", gap: 40, items: [
+  { beats: 1, name: "In the feed · Jon himself", bg: C.ink, dir: "row", gap: 40, items: [
     { src: J("portrait-screen"), w: 560, h: 700 },
     { src: J("post-about"), w: 560, h: 700 },
     { src: J("post-event"), w: 560, h: 700 },
   ] },
-  { beats: 1, name: "Posters", bg: C.paper, dir: "row", gap: 24, items: [
+  { beats: 1, name: "On the wall · article posters", bg: C.paper, dir: "row", gap: 24, items: [
     { src: A("a02-poster-ecosystems"), w: 400, h: 533 },
     { src: A("a03-poster-control"), w: 400, h: 533 },
     { src: A("a04-poster-tool"), w: 400, h: 533 },
     { src: A("a10-cover-margin-mirage"), w: 400, h: 533 },
   ] },
-  { beats: 1, name: "Banners", bg: C.ink, dir: "column", gap: 24, items: [
+  { beats: 1, name: "On LinkedIn · Jon and the company page", bg: C.ink, dir: "column", gap: 24, items: [
     { src: P("linkedin-banner-jon-lamb-a-dark"), w: 1300, h: 325 },
     { src: P("linkedin-banner-ati-company-b-paper"), w: 1300, h: 220 },
     { src: P("linkedin-banner-ati-company-a-dark"), w: 1300, h: 220 },
   ] },
-  { beats: 1, name: "Substack · newsletter headers", bg: C.paper, dir: "column", gap: 30, items: [
+  { beats: 1, name: "On Substack · publication header", bg: C.paper, dir: "column", gap: 30, items: [
     { src: P("substack-header"), w: 1400, h: 350 },
-    { src: P("newsletter-email-header"), w: 1400, h: 350 },
+    { src: P("substack-post-thumbnail"), w: 640, h: 359 },
   ] },
 ];
 
@@ -70,7 +70,7 @@ const frameFor = (bg: string): React.CSSProperties =>
     ? { outline: "1px solid rgba(255,255,255,.16)", outlineOffset: -1 }
     : { boxShadow: "0 36px 70px -28px rgba(11,13,16,.42), 0 0 0 1px rgba(11,13,16,.08)" };
 
-/** 06 Applications: the wall of pieces, then one family per beat. */
+/** Everywhere Jon shows up: the wall of pieces, then one setting per beat. */
 export const Work: React.FC = () => {
   const frame = useCurrentFrame();
   const wallEnd = bf(8);
@@ -127,10 +127,10 @@ export const Work: React.FC = () => {
           <AbsoluteFill
             style={{ background: `linear-gradient(90deg, ${C.ink} 0%, rgba(11,13,16,.96) 40%, rgba(11,13,16,0) 72%)` }}
           />
-          <Kicker n="06" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
-            Applications
+          <Kicker n="Jon Lamb" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
+            Every touchpoint
           </Kicker>
-          <Headline at={-6} lines={["The system", "at work."]} size={124} style={{ position: "absolute", left: 110, bottom: 118 }} />
+          <Headline at={-6} lines={["Wherever Jon", "shows up."]} size={124} style={{ position: "absolute", left: 110, bottom: 118 }} />
         </>
       ) : (
         <AbsoluteFill style={{ backgroundColor: active.bg }}>

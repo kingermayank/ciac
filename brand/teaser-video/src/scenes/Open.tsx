@@ -1,52 +1,63 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { markHeight } from "../brand/scan";
-import { C, FPS, H, W } from "../brand/tokens";
-import { SignalScan } from "../components/SignalScan";
-import { CLAMP, Headline, Label, SWEEP } from "../components/ui";
+import { AbsoluteFill, Img, interpolate, useCurrentFrame } from "remotion";
+import { C, bf } from "../brand/tokens";
+import { cut, logo, piece } from "../components/pieces";
+import { ScreenPhoto } from "../components/ScreenPhoto";
+import { CLAMP, Headline, Label, LOCK } from "../components/ui";
 
-/** Cold open: the ati mark comes up out of the noise like a thermal read. */
+// Coarse to fine: the portrait comes into focus one step per beat.
+const CELLS = [70, 44, 28, 18, 12, 8, 5.6, 4.2];
+
+/** Open: the person first. Jon, what he is, and the publication he runs. */
 export const Open: React.FC = () => {
   const frame = useCurrentFrame();
-  const markW = 900;
-  const markH = markHeight("ati", markW);
+  const step = Math.min(CELLS.length - 1, Math.max(0, Math.floor(frame / bf(1))));
+  const pubAt = bf(12);
+
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
-      <SignalScan
-        width={W}
-        height={H}
-        t={4 + (frame / FPS) * 1.8}
-        places={[
-          {
-            mark: "ati",
-            w: markW,
-            x: W - markW - 150,
-            y: (H - markH) / 2 - 70,
-            a: interpolate(frame, [20, 130], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) }),
-          },
-        ]}
-        heat={interpolate(frame, [0, 120], [0.15, 0.6], CLAMP)}
-        grain={0.06}
-        cell={6.5}
-        band={1}
-        bandX={interpolate(frame, [24, 190], [-0.35, 1.35], { ...CLAMP, easing: SWEEP })}
-        glow={interpolate(frame, [130, 170, 230, 244], [0, 0.9, 0.9, 0.4], CLAMP)}
-        glowAt={[
-          interpolate(frame, [130, 244], [0.52, 0.86], { ...CLAMP, easing: SWEEP }),
-          interpolate(frame, [130, 244], [0.62, 0.36], { ...CLAMP, easing: SWEEP }),
-        ]}
+      <div
         style={{
           position: "absolute",
-          inset: 0,
+          left: 1010,
+          top: 90,
+          width: 800,
+          height: 900,
+          clipPath: cut(44),
           opacity: interpolate(frame, [0, 26], [0, 1], CLAMP),
-          scale: interpolate(frame, [0, 244], [1.06, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) }),
+          scale: interpolate(frame, [0, bf(16)], [1.06, 1], { ...CLAMP, easing: LOCK }),
         }}
+      >
+        <ScreenPhoto src={piece("jon/jon-lamb-portrait.jpg")} width={800} height={900} cell={CELLS[step]} vig={0.7} fy={0.3} />
+      </div>
+
+      <Label at={16} style={{ position: "absolute", left: 114, top: 232 }}>
+        Founder · Operator · Investor
+      </Label>
+      <Headline at={22} lines={["Jon Lamb"]} size={212} style={{ position: "absolute", left: 104, top: 282 }} />
+      <Headline
+        at={bf(7)}
+        stagger={5}
+        lines={["25 years where automotive", "meets fintech, insurtech", "and connected vehicles."]}
+        size={58}
+        color="rgba(255,255,255,.8)"
+        style={{ position: "absolute", left: 114, top: 540, lineHeight: 1.12, letterSpacing: "-0.03em" }}
       />
-      <div style={{ position: "absolute", left: 110, bottom: 128 }}>
-        <Label at={96} style={{ marginBottom: 30 }}>
-          Thermal Signal · Brand system 2026
+
+      <div style={{ position: "absolute", left: 114, bottom: 110 }}>
+        <Label at={pubAt} size={20} color="rgba(255,255,255,.6)">
+          Founder of
         </Label>
-        <Headline at={108} lines={["A signal read", "through the noise."]} size={132} />
+        <Img
+          src={logo("ati-wordmark-horizontal-white")}
+          style={{
+            display: "block",
+            width: 470,
+            marginTop: 20,
+            opacity: interpolate(frame, [pubAt + 4, pubAt + 18], [0, 1], CLAMP),
+            translate: `0 ${(1 - interpolate(frame, [pubAt + 4, pubAt + 24], [0, 1], { ...CLAMP, easing: LOCK })) * 18}px`,
+          }}
+        />
       </div>
     </AbsoluteFill>
   );

@@ -1,0 +1,12 @@
+{
+  "home": {
+    "width": 1280,
+    "height": 2035,
+    "afterHeight": 2035
+  },
+  "top": {
+    "width": 1280,
+    "height": 4174,
+    "afterHeight": 4174
+  }
+}

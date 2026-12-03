@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { C, F, bf } from "../brand/tokens";
+import { C, bf } from "../brand/tokens";
 import sites from "../sites.json";
+import { Browser } from "../components/Browser";
 import { CLAMP, Kicker, Label, LOCK, SWEEP } from "../components/ui";
 
 type Site = keyof typeof sites;
@@ -27,60 +28,13 @@ const Page: React.FC<{ site: Site; width: number; height: number; y: number }> =
   );
 };
 
-const Browser: React.FC<{ w: number; h: number; url: string; children: React.ReactNode; style?: React.CSSProperties }> = ({
-  w,
-  h,
-  url,
-  children,
-  style,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      width: w,
-      height: h + 52,
-      borderRadius: 16,
-      overflow: "hidden",
-      background: "#15181C",
-      boxShadow: "0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12)",
-      ...style,
-    }}
-  >
-    <div style={{ height: 52, display: "flex", alignItems: "center", padding: "0 20px", gap: 9 }}>
-      {[0, 1, 2].map((d) => (
-        <div key={d} style={{ width: 12, height: 12, borderRadius: 6, background: "rgba(255,255,255,.2)" }} />
-      ))}
-      <div
-        style={{
-          marginLeft: 22,
-          height: 30,
-          flex: 1,
-          maxWidth: 620,
-          borderRadius: 8,
-          background: "rgba(255,255,255,.07)",
-          display: "flex",
-          alignItems: "center",
-          padding: "0 14px",
-          fontFamily: F.mono,
-          fontSize: 16,
-          letterSpacing: "0.02em",
-          color: "rgba(255,255,255,.72)",
-        }}
-      >
-        {url}
-      </div>
-    </div>
-    {children}
-  </div>
-);
-
 // Scroll stops, in page pixels. Each one holds for a beat or so before the next sweep.
 const JON_STOPS = [0, 0, 1960, 1960, 3180, 3180, 5600, 5600, 7640, 7640];
 const JON_BEATS = [0, 2, 3.5, 5, 6.5, 7.5, 9, 10, 11, 12];
 const JON_MOBILE = [0, 0, 2150, 2150, 4250, 4250, 7500, 7500, 9950, 9950];
 const GUIDE_STOPS = [0, 2380, 7340, 9070, 11330, 14420, 17500, 21500];
 
-/** 08 Websites: Jon's personal site on desktop and phone, then the live guidelines. */
+/** Jon's personal site on desktop and phone, then the brand guidelines. */
 export const Sites: React.FC = () => {
   const frame = useCurrentFrame();
   const swap = bf(12);
@@ -99,11 +53,11 @@ export const Sites: React.FC = () => {
     <AbsoluteFill
       style={{ background: `radial-gradient(120% 90% at 50% 40%, ${C.ink} 45%, ${C.deep} 130%)` }}
     >
-      <Kicker n="08" at={-8} style={{ position: "absolute", left: 110, top: 74 }}>
-        Websites
+      <Kicker n="Jon Lamb" at={-8} style={{ position: "absolute", left: 110, top: 74 }}>
+        {frame < swap ? "His own website" : "The brand guidelines"}
       </Kicker>
       <Label at={-8} color="rgba(255,255,255,.7)" style={{ position: "absolute", right: 110, top: 74 }}>
-        {frame < swap ? "Jon Lamb · personal site" : "Brand guidelines · live"}
+        {frame < swap ? "Desktop and mobile" : "Every rule, one place"}
       </Label>
 
       {frame < swap ? (
@@ -111,7 +65,7 @@ export const Sites: React.FC = () => {
           <Browser
             w={1360}
             h={790}
-            url="autotech-insights-brand.vercel.app/jon"
+            title="Jon Lamb · Founder, Operator, Investor"
             style={{ left: 110, top: 150 + (1 - enter) * 120 }}
           >
             <Page site="jon-d" width={1360} height={790} y={jonY} />
@@ -138,7 +92,7 @@ export const Sites: React.FC = () => {
         <Browser
           w={1560}
           h={836}
-          url="autotech-insights-brand.vercel.app"
+          title="Jon Lamb × AutoTech Insights · Brand guidelines"
           style={{ left: 180, top: 140 + (1 - swapP) * 80 }}
         >
           <Page site="guide-d" width={1560} height={836} y={guideY} />

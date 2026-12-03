@@ -13,18 +13,18 @@ const SLUGS = [
 ];
 const cover = (k: number) => piece(`covers/${SLUGS[k]}.jpg`);
 
-// The strip steps through twelve covers, then pulls back to show all twenty.
-const STRIP = [0, 3, 4, 12, 8, 5, 6, 14, 9, 13, 17, 1];
+// The strip steps through eight covers, then pulls back to show all twenty.
+const STRIP = [3, 4, 12, 8, 5, 14, 10, 16];
 const CW = 1390;
 const CH = 1000;
 const GW = 330;
 const GH = 238;
 const GAP = 12;
 
-/** 07 Cover art: twenty Substack covers through one screen. */
+/** Cover art: the top twenty articles, re-covered. */
 export const Covers: React.FC = () => {
   const frame = useCurrentFrame();
-  const gridAt = bf(6);
+  const gridAt = bf(4);
   const step = bf(0.5);
   const pos = Math.min(STRIP.length - 1, Math.floor(frame / step));
   const snap = interpolate(frame - pos * step, [0, 5], [1, 0], { ...CLAMP, easing: LOCK });
@@ -34,7 +34,7 @@ export const Covers: React.FC = () => {
   const gx = 111 + (last % 5) * (GW + GAP) + GW / 2;
   const gy = 46 + Math.floor(last / 5) * (GH + GAP) + GH / 2;
   const z = interpolate(frame, [gridAt, gridAt + 20], [CW / GW, 1], { ...CLAMP, easing: LOCK });
-  const dim = interpolate(frame, [bf(8.5), bf(8.5) + 12], [1, 0.26], CLAMP);
+  const dim = interpolate(frame, [bf(5.5), bf(5.5) + 12], [1, 0.26], CLAMP);
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
@@ -57,8 +57,8 @@ export const Covers: React.FC = () => {
               />
             );
           })}
-          <Kicker n="07" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
-            Cover art
+          <Kicker n="AutoTech Insights" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
+            New cover art
           </Kicker>
         </>
       ) : (
@@ -86,12 +86,12 @@ export const Covers: React.FC = () => {
               />
             ))}
           </div>
-          <Kicker n="07" at={bf(8.5) + 2} style={{ position: "absolute", left: 110, top: 110 }}>
-            Cover art · top 20 articles
+          <Kicker n="AutoTech Insights" at={bf(5.5) + 2} style={{ position: "absolute", left: 110, top: 110 }}>
+            New cover art
           </Kicker>
           <Headline
-            at={bf(8.5) + 4}
-            lines={["Twenty covers,", "one screen."]}
+            at={bf(5.5) + 4}
+            lines={["His top 20 articles.", "One look."]}
             size={148}
             style={{ position: "absolute", left: 110, bottom: 118 }}
           />

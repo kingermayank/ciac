@@ -5,7 +5,7 @@ import { C, F, FINAL_HIT, FPS, H, W, bf, CUTS } from "../brand/tokens";
 import { SignalScan } from "../components/SignalScan";
 import { CLAMP, Label, Rise, SWEEP } from "../components/ui";
 
-/** Close: both marks on one stage, one system. */
+/** Close: both marks on one stage, one brand. */
 export const Close: React.FC = () => {
   const frame = useCurrentFrame();
   const hit = FINAL_HIT - bf(CUTS.close);
@@ -56,24 +56,25 @@ export const Close: React.FC = () => {
         >
           ×
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 656, textAlign: "center" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center" }}>
+          <Label at={8} size={26}>
+            Jon Lamb × AutoTech Insights
+          </Label>
           <div
             style={{
+              marginTop: 34,
               fontFamily: F.sans,
-              fontSize: 104,
+              fontSize: 112,
               letterSpacing: "-0.045em",
               lineHeight: 1,
               color: C.white,
               fontVariationSettings: '"opsz" 32',
             }}
           >
-            <Rise at={10}>Jon Lamb × AutoTech Insights</Rise>
+            <Rise at={14}>One brand, everywhere.</Rise>
           </div>
-          <Label at={26} size={26} style={{ marginTop: 40 }}>
-            One system · Thermal Signal
-          </Label>
-          <Label at={40} size={24} color="rgba(255,255,255,.62)" style={{ marginTop: 20, textTransform: "none", letterSpacing: "0.04em" }}>
-            autotech-insights-brand.vercel.app
+          <Label at={34} size={22} color="rgba(255,255,255,.62)" style={{ marginTop: 36 }}>
+            Substack · LinkedIn · Web · In person
           </Label>
         </div>
       </AbsoluteFill>

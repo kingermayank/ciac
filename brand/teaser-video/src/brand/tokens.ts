@@ -26,12 +26,12 @@ export const bf = (beats: number) => Math.round(beats * BEAT);
 // Scene boundaries, in beats from the start of the track.
 export const CUTS = {
   open: 0,
-  marks: 16,
-  colour: 28,
-  type: 36,
-  texture: 44,
-  work: 60,
-  covers: 80,
+  topics: 16,
+  marks: 28,
+  substack: 36,
+  covers: 52,
+  linkedin: 60,
+  work: 72,
   sites: 92,
   close: 112,
 } as const;
