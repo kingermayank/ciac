@@ -1,0 +1,145 @@
+{
+ "jon-d": {
+  "width": 1440,
+  "height": 8728,
+  "tiles": [
+   {
+    "file": "jon-d-00.jpg",
+    "y": 0,
+    "h": 2400
+   },
+   {
+    "file": "jon-d-01.jpg",
+    "y": 2400,
+    "h": 2400
+   },
+   {
+    "file": "jon-d-02.jpg",
+    "y": 4800,
+    "h": 2400
+   },
+   {
+    "file": "jon-d-03.jpg",
+    "y": 7200,
+    "h": 1528
+   }
+  ]
+ },
+ "jon-m": {
+  "width": 390,
+  "height": 10826,
+  "tiles": [
+   {
+    "file": "jon-m-00.jpg",
+    "y": 0,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-01.jpg",
+    "y": 1800,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-02.jpg",
+    "y": 3600,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-03.jpg",
+    "y": 5400,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-04.jpg",
+    "y": 7200,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-05.jpg",
+    "y": 9000,
+    "h": 1800
+   },
+   {
+    "file": "jon-m-06.jpg",
+    "y": 10800,
+    "h": 26
+   }
+  ]
+ },
+ "guide-d": {
+  "width": 1440,
+  "height": 31661,
+  "tiles": [
+   {
+    "file": "guide-d-00.jpg",
+    "y": 0,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-01.jpg",
+    "y": 2400,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-02.jpg",
+    "y": 4800,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-03.jpg",
+    "y": 7200,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-04.jpg",
+    "y": 9600,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-05.jpg",
+    "y": 12000,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-06.jpg",
+    "y": 14400,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-07.jpg",
+    "y": 16800,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-08.jpg",
+    "y": 19200,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-09.jpg",
+    "y": 21600,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-10.jpg",
+    "y": 24000,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-11.jpg",
+    "y": 26400,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-12.jpg",
+    "y": 28800,
+    "h": 2400
+   },
+   {
+    "file": "guide-d-13.jpg",
+    "y": 31200,
+    "h": 461
+   }
+  ]
+ }
+}
