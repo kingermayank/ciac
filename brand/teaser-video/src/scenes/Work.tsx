@@ -94,7 +94,7 @@ export const Work: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       {frame < wallEnd ? (
         <>
-          <AbsoluteFill style={{ perspective: 2600, opacity: interpolate(frame, [0, 6], [0.4, 1], CLAMP) }}>
+          <AbsoluteFill style={{ perspective: 2600, opacity: 1 }}>
             <div
               style={{
                 position: "absolute",
@@ -127,10 +127,10 @@ export const Work: React.FC = () => {
           <AbsoluteFill
             style={{ background: `linear-gradient(90deg, ${C.ink} 0%, rgba(11,13,16,.96) 40%, rgba(11,13,16,0) 72%)` }}
           />
-          <Kicker n="06" at={2} style={{ position: "absolute", left: 110, top: 110 }}>
+          <Kicker n="06" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
             Applications
           </Kicker>
-          <Headline at={4} lines={["The system", "at work."]} size={124} style={{ position: "absolute", left: 110, bottom: 118 }} />
+          <Headline at={-6} lines={["The system", "at work."]} size={124} style={{ position: "absolute", left: 110, bottom: 118 }} />
         </>
       ) : (
         <AbsoluteFill style={{ backgroundColor: active.bg }}>

@@ -34,7 +34,7 @@ const Row: React.FC<{ at: number; top: number; role: string; face: string; child
 export const Type: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
-      <Kicker n="03" at={2} style={{ position: "absolute", left: 110, top: 110 }}>
+      <Kicker n="03" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
         Type
       </Kicker>
       <Headline
@@ -43,7 +43,7 @@ export const Type: React.FC = () => {
         size={96}
         style={{ position: "absolute", left: 110, bottom: 118 }}
       />
-      <Row at={2} top={110} role="Sans · read" face="Inter">
+      <Row at={-8} top={110} role="Sans · read" face="Inter">
         <div style={{ fontFamily: F.sans, fontSize: 120, lineHeight: 1.1, whiteSpace: "nowrap", letterSpacing: "-0.045em", fontVariationSettings: '"opsz" 32' }}>
           The Margin Mirage
         </div>

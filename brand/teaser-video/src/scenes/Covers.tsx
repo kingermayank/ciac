@@ -57,7 +57,7 @@ export const Covers: React.FC = () => {
               />
             );
           })}
-          <Kicker n="07" at={2} style={{ position: "absolute", left: 110, top: 110 }}>
+          <Kicker n="07" at={-8} style={{ position: "absolute", left: 110, top: 110 }}>
             Cover art
           </Kicker>
         </>

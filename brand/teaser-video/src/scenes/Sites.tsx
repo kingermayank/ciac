@@ -87,22 +87,22 @@ export const Sites: React.FC = () => {
   const jonFrames = JON_BEATS.map((b) => bf(b));
   const jonY = interpolate(frame, jonFrames, JON_STOPS, { ...CLAMP, easing: SWEEP });
   const mobY = interpolate(frame, jonFrames, JON_MOBILE, { ...CLAMP, easing: SWEEP });
-  const enter = interpolate(frame, [0, 20], [0, 1], { ...CLAMP, easing: LOCK });
+  const enter = interpolate(frame, [-6, 18], [0, 1], { ...CLAMP, easing: LOCK });
 
   const g = Math.min(GUIDE_STOPS.length - 1, Math.max(0, Math.floor((frame - swap) / bf(1))));
   const gAt = swap + g * bf(1);
   const gp = interpolate(frame, [gAt, gAt + 9], [0, 1], { ...CLAMP, easing: LOCK });
   const guideY = g === 0 ? 0 : GUIDE_STOPS[g - 1] + (GUIDE_STOPS[g] - GUIDE_STOPS[g - 1]) * gp;
-  const swapP = interpolate(frame, [swap, swap + 14], [0, 1], { ...CLAMP, easing: LOCK });
+  const swapP = interpolate(frame, [swap - 5, swap + 14], [0, 1], { ...CLAMP, easing: LOCK });
 
   return (
     <AbsoluteFill
       style={{ background: `radial-gradient(120% 90% at 50% 40%, ${C.ink} 45%, ${C.deep} 130%)` }}
     >
-      <Kicker n="08" at={2} style={{ position: "absolute", left: 110, top: 74 }}>
+      <Kicker n="08" at={-8} style={{ position: "absolute", left: 110, top: 74 }}>
         Websites
       </Kicker>
-      <Label at={6} color="rgba(255,255,255,.7)" style={{ position: "absolute", right: 110, top: 74 }}>
+      <Label at={-8} color="rgba(255,255,255,.7)" style={{ position: "absolute", right: 110, top: 74 }}>
         {frame < swap ? "Jon Lamb · personal site" : "Brand guidelines · live"}
       </Label>
 
@@ -112,7 +112,7 @@ export const Sites: React.FC = () => {
             w={1360}
             h={790}
             url="autotech-insights-brand.vercel.app/jon"
-            style={{ left: 110, top: 150 + (1 - enter) * 120, opacity: enter }}
+            style={{ left: 110, top: 150 + (1 - enter) * 120 }}
           >
             <Page site="jon-d" width={1360} height={790} y={jonY} />
           </Browser>
@@ -120,8 +120,7 @@ export const Sites: React.FC = () => {
             style={{
               position: "absolute",
               left: 1420,
-              top: 280 + (1 - interpolate(frame, [6, 28], [0, 1], { ...CLAMP, easing: LOCK })) * 160,
-              opacity: interpolate(frame, [6, 16], [0, 1], CLAMP),
+              top: 280 + (1 - interpolate(frame, [-2, 24], [0, 1], { ...CLAMP, easing: LOCK })) * 160,
               width: 390,
               height: 730,
               borderRadius: 54,
@@ -140,7 +139,7 @@ export const Sites: React.FC = () => {
           w={1560}
           h={836}
           url="autotech-insights-brand.vercel.app"
-          style={{ left: 180, top: 140 + (1 - swapP) * 80, opacity: swapP }}
+          style={{ left: 180, top: 140 + (1 - swapP) * 80 }}
         >
           <Page site="guide-d" width={1560} height={836} y={guideY} />
         </Browser>

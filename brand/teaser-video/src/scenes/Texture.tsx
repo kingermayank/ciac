@@ -59,11 +59,11 @@ export const Texture: React.FC = () => {
             ]}
             style={{ position: "absolute", inset: 0 }}
           />
-          <Kicker n="04" at={2} color={light ? C.ink : C.lime} style={{ position: "absolute", left: 110, top: 110 }}>
+          <Kicker n="04" at={-8} color={light ? C.ink : C.lime} style={{ position: "absolute", left: 110, top: 110 }}>
             Signal scan
           </Kicker>
           <Headline
-            at={4}
+            at={-6}
             lines={["Heat, read", "by a sensor."]}
             size={124}
             color={light ? C.ink : C.white}
@@ -72,7 +72,7 @@ export const Texture: React.FC = () => {
         </>
       ) : (
         <>
-          <Kicker n="05" at={half + 2} style={{ position: "absolute", left: 110, top: 110 }}>
+          <Kicker n="05" at={half - 8} style={{ position: "absolute", left: 110, top: 110 }}>
             Photography
           </Kicker>
           <div
@@ -83,7 +83,7 @@ export const Texture: React.FC = () => {
               width: 250,
               height: 250,
               clipPath: cut(22),
-              opacity: interpolate(frame, [half, half + 8], [0, 1], CLAMP),
+              opacity: 1,
             }}
           >
             <Img src={piece("jon/jon-lamb-portrait.jpg")} style={{ width: 250, height: 250, objectFit: "cover" }} />

@@ -32,11 +32,11 @@ export const Marks: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
-      <Kicker n="01" at={2} color={C.ink} style={{ position: "absolute", left: 110, top: 110 }}>
+      <Kicker n="01" at={-8} color={C.ink} style={{ position: "absolute", left: 110, top: 110 }}>
         Marks
       </Kicker>
       <Headline
-        at={4}
+        at={-6}
         lines={["One cut,", "five marks."]}
         color={C.ink}
         size={124}
@@ -44,7 +44,7 @@ export const Marks: React.FC = () => {
       />
       <div style={{ position: "absolute", left: 820, top: 110, width: 990, height: 860 }}>
         {TILES.map((t, k) => {
-          const at = 2 + Math.round(k * bf(0.5));
+          const at = -8 + Math.round(k * bf(0.5));
           const p = interpolate(frame, [at, at + 20], [0, 1], { ...CLAMP, easing: LOCK });
           return (
             <div

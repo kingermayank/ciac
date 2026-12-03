@@ -25,7 +25,7 @@ export const Colour: React.FC = () => {
         const w = (W / 6) * (1 - r) + ((W * s.share) / 100) * r;
         const left = x;
         x += w;
-        const at = k * 3;
+        const at = k * 3 - 9;
         const up = interpolate(frame, [at, at + 18], [0, 1], { ...CLAMP, easing: LOCK });
         const named = interpolate(w, [200, 280], [0, 1], CLAMP) * interpolate(frame, [at + 8, at + 18], [0, 1], CLAMP);
         return (
